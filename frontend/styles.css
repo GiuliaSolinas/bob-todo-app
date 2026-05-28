@@ -1,0 +1,369 @@
+/* ===================================
+   CSS Reset & Base Styles
+   =================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Color Palette - Modern Blue Theme */
+    --primary-color: #4A90E2;
+    --primary-hover: #357ABD;
+    --primary-active: #2868A8;
+    --secondary-color: #50C878;
+    --danger-color: #E74C3C;
+    --danger-hover: #C0392B;
+    --background: #F5F7FA;
+    --surface: #FFFFFF;
+    --text-primary: #2C3E50;
+    --text-secondary: #7F8C8D;
+    --text-muted: #BDC3C7;
+    --border-color: #E1E8ED;
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.12);
+    
+    /* Spacing */
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 0.75rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    
+    /* Border Radius */
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    
+    /* Transitions */
+    --transition-fast: 0.15s ease;
+    --transition-normal: 0.3s ease;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+        sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background: var(--background);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+/* ===================================
+   Header Styles
+   =================================== */
+header {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+    color: white;
+    padding: var(--spacing-xl) var(--spacing-md);
+    text-align: center;
+    box-shadow: var(--shadow-md);
+}
+
+header h1 {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+/* ===================================
+   Main Container
+   =================================== */
+main {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-md);
+}
+
+/* ===================================
+   Todo Input Section
+   =================================== */
+.todo-input-section {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-xl);
+}
+
+#todo-input {
+    flex: 1;
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text-primary);
+    transition: all var(--transition-normal);
+    outline: none;
+}
+
+#todo-input::placeholder {
+    color: var(--text-muted);
+}
+
+#todo-input:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+}
+
+#add-btn {
+    padding: var(--spacing-md) var(--spacing-xl);
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    background: var(--primary-color);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+}
+
+#add-btn:hover {
+    background: var(--primary-hover);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+}
+
+#add-btn:active {
+    background: var(--primary-active);
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ===================================
+   Todo List Section
+   =================================== */
+.todo-list-section {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    box-shadow: var(--shadow-sm);
+    min-height: 200px;
+}
+
+#todo-list {
+    list-style: none;
+}
+
+#todo-list li {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    background: var(--background);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-normal);
+}
+
+#todo-list li:hover {
+    box-shadow: var(--shadow-sm);
+    transform: translateX(2px);
+}
+
+#todo-list li:last-child {
+    margin-bottom: 0;
+}
+
+/* Todo Text */
+#todo-list li .todo-text {
+    flex: 1;
+    font-size: 1rem;
+    color: var(--text-primary);
+    word-break: break-word;
+    transition: all var(--transition-normal);
+}
+
+/* Completed Todo State */
+#todo-list li.completed {
+    opacity: 0.6;
+}
+
+#todo-list li.completed .todo-text {
+    text-decoration: line-through;
+    color: var(--text-secondary);
+}
+
+/* Todo Action Buttons */
+#todo-list li button {
+    padding: var(--spacing-xs) var(--spacing-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+/* Complete Button */
+#todo-list li .complete-btn {
+    background: var(--secondary-color);
+    color: white;
+}
+
+#todo-list li .complete-btn:hover {
+    background: #45B369;
+    transform: scale(1.05);
+}
+
+#todo-list li.completed .complete-btn {
+    background: var(--text-muted);
+}
+
+#todo-list li.completed .complete-btn:hover {
+    background: var(--text-secondary);
+}
+
+/* Delete Button */
+#todo-list li .delete-btn {
+    background: var(--danger-color);
+    color: white;
+}
+
+#todo-list li .delete-btn:hover {
+    background: var(--danger-hover);
+    transform: scale(1.05);
+}
+
+/* Empty State */
+#todo-list:empty::before {
+    content: "No todos yet. Add one to get started!";
+    display: block;
+    text-align: center;
+    color: var(--text-muted);
+    font-style: italic;
+    padding: var(--spacing-xl);
+}
+
+/* ===================================
+   Responsive Design - Mobile First
+   =================================== */
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    main {
+        padding: var(--spacing-xl) var(--spacing-lg);
+    }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+    header {
+        padding: 2.5rem var(--spacing-lg);
+    }
+    
+    header h1 {
+        font-size: 2.5rem;
+    }
+    
+    main {
+        padding: 2.5rem var(--spacing-xl);
+    }
+    
+    .todo-input-section {
+        gap: var(--spacing-md);
+    }
+    
+    #todo-input {
+        font-size: 1.0625rem;
+    }
+    
+    #add-btn {
+        padding: var(--spacing-md) 2rem;
+        font-size: 1.0625rem;
+    }
+    
+    .todo-list-section {
+        padding: var(--spacing-xl);
+    }
+    
+    #todo-list li {
+        padding: var(--spacing-lg);
+        margin-bottom: var(--spacing-md);
+    }
+    
+    #todo-list li .todo-text {
+        font-size: 1.0625rem;
+    }
+    
+    #todo-list li button {
+        padding: var(--spacing-sm) var(--spacing-lg);
+        font-size: 0.9375rem;
+    }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+    main {
+        max-width: 700px;
+    }
+    
+    #todo-list li:hover {
+        transform: translateX(4px);
+    }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+    main {
+        max-width: 800px;
+    }
+}
+
+/* ===================================
+   Accessibility & Focus States
+   =================================== */
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Reduced motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ===================================
+   Print Styles
+   =================================== */
+@media print {
+    body {
+        background: white;
+    }
+    
+    header {
+        background: none;
+        color: black;
+        box-shadow: none;
+    }
+    
+    #add-btn,
+    #todo-list li button {
+        display: none;
+    }
+    
+    #todo-input {
+        display: none;
+    }
+}
+
+/* Made with Bob */
